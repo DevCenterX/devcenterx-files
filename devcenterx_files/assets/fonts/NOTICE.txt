@@ -1,0 +1,10 @@
+Material Symbols Rounded
+Copyright 2022 Google LLC
+
+Source: https://github.com/google/material-design-icons
+Variable font file: MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf
+License: Apache License, Version 2.0
+See LICENSE-MaterialSymbols-Apache-2.0.txt.
+
+The font is bundled so the Material Symbols ligatures used by DevCenterX Files
+render consistently on Linux systems without requiring a system-wide font install.
