@@ -4,6 +4,11 @@ name: Mantenimiento diario
   schedule:
     - cron: "0 17 * * *"
   workflow_dispatch:
+    inputs:
+      probar_generacion:
+        description: "Solo probar la generación del reporte, sin subirlo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,10 +38,10 @@ jobs:
             echo "ya_hubo=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Generar reporte de mantenimiento
-        if: steps.hoy.outputs.ya_hubo == 'false'
+        if: steps.hoy.outputs.ya_hubo == 'false' || inputs.probar_generacion
         run: python3 tools/maintenance_report.py
       - name: Subir el reporte
-        if: steps.hoy.outputs.ya_hubo == 'false'
+        if: steps.hoy.outputs.ya_hubo == 'false' && !inputs.probar_generacion
         run: |
           git config user.name "DevCenterX"
           git config user.email "252471204+DevCenterX@users.noreply.github.com"
