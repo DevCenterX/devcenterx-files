@@ -19,8 +19,11 @@ Código fuente del explorador de archivos DevCenterX Files (Python, PyQt6 y Qt Q
 - `devcenterx_files/assets/`: recursos SVG propios.
 - `devcenterx_files/privileged_helper.py`: auxiliar separado para operaciones que requieren autorización.
 - `devcenterx_files/vault.py` y `devcenterx_files/qml/VaultView.qml`: cofre cifrado.
-- `tests/`: pruebas de regresión (operaciones y renombrado en la interfaz). Ejecutar con `QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -v`.
-- `deps/debs/`: paquetes auxiliares incluidos con la instalación actual.
+- `tests/`: pruebas de regresión (operaciones, muchos archivos, renombrado en la interfaz, seguridad/estabilidad y transferencias). Ejecutar con `QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -v`.
+- `tools/maintenance_report.py`: genera el reporte diario de mantenimiento en `docs/mantenimiento/` (conserva los últimos 30).
+- `docs/`: planes, especificaciones y reportes de mantenimiento del proyecto.
+- `CONTRIBUTING.md` y `SECURITY.md`: cómo contribuir y cómo reportar un problema de seguridad.
+- `deps/` (opcional, solo en instalaciones locales): paquetes auxiliares que `run.sh` añade a `PYTHONPATH` si existen; no forma parte de este repositorio.
 - `run.sh`: lanzador de desarrollo para Linux.
 - `instalar.sh`: sincroniza esta fuente con la instalación en `~/.local/lib/devcenterx-files/` (no borra respaldos históricos).
 
@@ -95,6 +98,7 @@ Esta carpeta contiene el código fuente de DevCenterX Files y se mantiene sincro
 Los elementos que se envían a la Papelera desde un sistema de archivos distinto al del equipo se copian primero a `$XDG_DATA_HOME/Trash/files` y sus metadatos de origen se guardan en `$XDG_DATA_HOME/Trash/info`. Solo después de completar la copia local se retira el original. No se crea `.Trash` en la USB.
 
 Al restaurar, se comprueba que la ubicación original exista. Si la unidad está desconectada, el elemento permanece en la Papelera; no se crean carpetas de montaje falsas en el disco interno. Cuando vuelvas a conectar la unidad, puedes restaurarlo a su ubicación original. La copia y la restauración se realizan en segundo plano.
+
 ## Análisis de almacenamiento
 
 Desde el menú contextual de una unidad (clic derecho → Almacenamiento) se abre un informe de solo lectura con capacidad libre/usada, archivos y carpetas más grandes, distribución por extensiones, carpetas de caché comunes y duplicados comparados mediante SHA-256. El recorrido se realiza en segundo plano y no atraviesa otros sistemas de archivos montados dentro de la unidad. No elimina ni cambia archivos. La comparación de duplicados limita el volumen de lectura para evitar análisis excesivamente pesados y avisa cuando alcanza ese límite.
